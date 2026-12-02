@@ -2,13 +2,12 @@ package test;
 
 /**
  * Immutable configuration parameters for concurrency stress testing:
- * <ul>
- *     <li>execution mode ({@code stress}, {@code fixed}, or {@code unit})</li>
- *     <li>default number of worker threads</li>
- *     <li>default number of operations per worker thread</li>
- *     <li>default total number of runs</li>
- *     <li>default maximum capacity</li>
- * </ul>
+ *
+ * @param mode Execution mode ({@code stress}, {@code fixed}, or {@code unit})
+ * @param threads Default number of worker threads
+ * @param opsPerThread Default number of operations per worker thread
+ * @param totalRuns Default total number of runs
+ * @param maxCapacity Default maximum capacity
  */
 public record StressTestConfig(String mode, int threads, int opsPerThread, int totalRuns,
         int maxCapacity) {

@@ -7,6 +7,8 @@ import cache.ProblemCache;
  * Runs deterministic single-threaded verification of cache eviction and sizing behavior.
  */
 public class UnitTestRunner {
+    private UnitTestRunner() {}
+
     /**
      * Executes the unit test against a small-capacity cache.
      */

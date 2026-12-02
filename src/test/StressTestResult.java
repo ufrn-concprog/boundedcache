@@ -4,18 +4,20 @@ import java.util.List;
 
 /**
  * Holds aggregated statistics and individual run metrics from a stress test execution:
- * <ul>
- *     <li>execution mode ({@code stress}, {@code fixed}, or {@code unit})</li>
- *     <li>number of worker threads</li>
- *     <li>number of runs that violated the established invariant</li>
- *     <li>total run count</li>
- *     <li>number of reported errors</li>
- * </ul>
+
+ * @param config Execution configuration
+ * @param boundViolatedRuns Number of runs that violated the established invariant
+ * @param errorRuns Number of runs that reported errors
+ * @param runDetails Individual run metrics
  */
 public record StressTestResult(StressTestConfig config, int boundViolatedRuns, int errorRuns,
         List<RunDetail> runDetails) {
     /**
      * Metrics captured for a single run iteration.
+     *
+     * @param runIndex Index of the run
+     * @param maxSeenSize Maximum size seen during the run
+     * @param errorCount Number of errors reported during the run
      */
     public record RunDetail(int runIndex, int maxSeenSize, int errorCount) {}
 

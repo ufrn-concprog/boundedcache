@@ -5,7 +5,7 @@ package cache;
  *
  * <p>By synchronizing compound actions (size check -> eviction -> insertion), this cache
  * guarantees atomicity, ensuring the cache size never exceeds {@code maxCapacity}
- * and eliminating concurrency errors.</p<
+ * and eliminating concurrency errors.</p>
  *
  * @param <K> Key type
  * @param <V> Value type

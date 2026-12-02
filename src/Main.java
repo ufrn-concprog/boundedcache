@@ -24,7 +24,14 @@ import java.util.concurrent.ConcurrentHashMap;
  * </p>
  */
 public class Main {
-    public static void main(String[] args) throws Exception {
+    private Main() {}
+
+    /**
+     * Main method
+     * @param args CLI arguments
+     * @throws IllegalArgumentException if CLI arguments are invalid
+     */
+    public static void main(String[] args) throws IllegalArgumentException {
         String mode = args.length > 0 ? args[0] : StressTestConfig.MODE_STRESS;
         int threads = args.length > 1 ? Integer.parseInt(args[1]) : StressTestConfig.DEFAULT_THREADS;
         int opsPerThread = args.length > 2 ? Integer.parseInt(args[2]) : StressTestConfig.DEFAULT_OPS_PER_THREAD;

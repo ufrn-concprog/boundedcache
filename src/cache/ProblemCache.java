@@ -16,7 +16,10 @@ import java.util.concurrent.ConcurrentHashMap;
  * @param <V> Value type
  */
 public class ProblemCache<K, V> implements Cache<K, V> {
+    /** Map of key-value pairs */
     protected final ConcurrentHashMap<K, V> map = new ConcurrentHashMap<>();
+
+    /**  Maximum allowed entries */
     protected final int maxCapacity;
 
     /**

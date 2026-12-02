@@ -61,8 +61,7 @@ boundedcache/
 
 - Java Development Kit (JDK) 17 or newer (the code uses a record)
 - A terminal or IDE (IntelliJ, Eclipse, VS Code, etc.)
-
-The program uses only the Java standard library, so there are no additional dependencies.
+- [JUnit 6](https://junit.org) (for unit testing)
 
 ### Running
 

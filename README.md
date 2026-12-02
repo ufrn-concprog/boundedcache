@@ -4,13 +4,13 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Docs](https://img.shields.io/badge/docs-Javadoc-green)](./doc/index.html)
 
-A pedagogical and practical benchmarking project designed to demonstrate that conventional testing of concurrent programs is insufficient to state they are correct. In particular, it highlights the differences between unit and stress testing. A functional, unit test check that an operation produces the right result. On the other hand, concurrency correctness requires that the result remain right (or the invariants hold) under every interleaving of overlapping operations.
+A pedagogical and practical benchmarking project that demonstrates that conventional testing of concurrent programs is insufficient to prove correctness. In particular, it highlights the differences between unit and stress testing. A functional unit test checks that an operation produces the right result. On the other hand, concurrency correctness requires that the result remain right (or the invariants hold) under every interleaving of overlapping operations.
 
 This project is part of the Concurrent Programming module at the [Federal University of Rio Grande do Norte (UFRN)](https://www.ufrn.br/), Natal, Brazil.
 
 ## 📚 Description
 
-This project features a **bounded cache**: a key-value storage structure governed by a fixed maximum capacity constraint (*capacity*), ensuring that the number of stored entries (*size*) never exceeds a predefined upper limit. It is defined by the [`Cache` interface](cache/Cache.java) with the basic operations including `put(key, value)`, `get(key)`, `containsKey(key)`, `size()`, `capacity()`, and `clear()`. Whenever a new mapping is inserted via `put` into a cache that has already reached its capacity, an *eviction mechanism* must remove an existing key-value pair to accommodate the incoming entry, preventing unbounded memory growth.
+This project features a **bounded cache**: a key-value storage structure with a fixed maximum capacity (*capacity*), ensuring the number of stored entries (*size*) never exceeds a predefined upper limit. It is defined by the [`Cache` interface](cache/Cache.java) with the basic operations including `put(key, value)`, `get(key)`, `containsKey(key)`, `size()`, `capacity()`, and `clear()`. Whenever a new mapping is inserted via `put` into a cache that has already reached its capacity, an *eviction mechanism* must remove an existing key-value pair to accommodate the incoming entry, preventing unbounded memory growth.
 
 To facilitate concurrent access across multiple worker threads, the cache implementations employ a `ConcurrentHashMap` as their underlying storage engine. The `ConcurrentHashMap` class offers thread-safe access for individual atomic operations (such as `get`, `put`, and `remove`). However, enforcing the bounded invariant requires compound actions across multiple distinct operations (such as getting the cache's size, choosing and removing an existing entry, and storing the new mapping).
 
@@ -26,15 +26,15 @@ Even though each individual call to `ConcurrentHashMap` is thread-safe, the enti
 - Multiple threads may evaluate `map.size() >= maxCapacity` as `false` simultaneously before any thread performs an eviction or insertion.
 - Multiple threads may attempt to evict keys simultaneously, potentially causing `NoSuchElementException` or inconsistent state if keys are concurrently modified. 
 
-As a result, the cache size frequently exceeds the configured upper bound, violating the capacity invariant and risking memory exhaustion in resource-constrained environments. Note that race conditions are not just edge cases of extreme load; even minimal concurrency with very few operations is sufficient to violate system invariants and cause data inconsistency.
+As a result, the cache size frequently exceeds the configured upper bound, violating the capacity invariant and risking memory exhaustion in resource-constrained environments. Race conditions are not just edge cases under extreme load; even minimal concurrency with very few operations can violate system invariants and cause data inconsistency.
 
 ### The Synchronized Solution
 
-The [`FixedCache` class](cache/FixedCache.java) is another implementation of the [`Cache`](cache/Cache.java) interface that resolves the vulnerability by ensuring atomicity across the entire compound operation. By synchronizing the methods that operate over the `ConcurrentHashMap` (`put`, `get`, `size`, `containsKey`, `clear`), critical sections are serialized, guaranteeing that:
+The [`FixedCache` class](cache/FixedCache.java) is another implementation of the [`Cache`](cache/Cache.java) interface that resolves the vulnerability by ensuring atomicity across the entire compound operation. By synchronizing the methods that operate on the `ConcurrentHashMap` (`put`, `get`, `size`, `containsKey`, `clear`), critical sections are serialized, guaranteeing that:
 
 - Size validation, eviction, and insertion happen atomically without thread interleaving.
 - The maximum capacity invariant strictly holds across all concurrent runs.
-- Concurrency errors and out-of-bound size violations are completely eliminated.
+- Concurrency errors and out-of-bounds size violations are completely eliminated.
 
 ## 📂 Repository Structure
 
@@ -97,7 +97,7 @@ java -cp out Main
 java -cp out Main stress
 ```
 
-3. Run stress test on `ProblemCache` with custom parameters (2 threads, 150 operations/thread):
+3. Run a stress test on `ProblemCache` with custom parameters (2 threads, 150 operations/thread):
 
 ```bash
 java -cp out Main stress 2 150

@@ -74,12 +74,12 @@ java -cp out Main [mode] [threads] [opsPerThread]
 
 #### CLI Arguments:
 
-- `mode` (optional): Execution mode.
-   - `stress` (default): Executes multi-threaded stress tests against the unsynchronized `ProblemCache`.
-   - `fixed`: Executes multi-threaded stress tests against the thread-safe `FixedCache`.
-   - `unit`: Runs single-threaded functional unit verification.
-- `threads` (optional, positive integer): Number of concurrent worker threads (default: `16`).
-- `opsPerThread` (optional, positive integer): Number of `put` operations executed per thread (default: `5000`).
+- `mode` (optional): Execution mode
+   - `stress` (default): Executes multi-threaded stress tests against the unsynchronized `ProblemCache`
+   - `fixed`: Executes multi-threaded stress tests against the thread-safe `FixedCache`
+   - `unit`: Runs single-threaded functional unit verification
+- `threads` (optional, positive integer): Number of concurrent worker threads (default: `16`)
+- `opsPerThread` (optional, positive integer): Number of `put` operations executed per thread (default: `5000`)
 
 #### Examples of Arguments:
 
@@ -89,10 +89,11 @@ java -cp out Main [mode] [threads] [opsPerThread]
 java -cp out Main unit
 ```
 
-2. Run stress test on `ProblemCache` with default settings (16 threads, 5,000 operations/thread):
+2. Run a stress test on `ProblemCache` with default settings (16 threads, 5,000 operations/thread):
 
 ```bash
 java -cp out Main
+
 # or explicitly:
 java -cp out Main stress
 ```
@@ -134,7 +135,7 @@ run 20, max seen = 50410, errors = 0
 
 3. **Fixed cache mode (`fixed 2 150`).** The synchronized implementation guarantees that maximum capacity (`100`) is never exceeded.
 
-```console
+```plain
 $ java -cp out Main fixed 2 150
 run 1, max seen = 100, errors = 0
 run 2, max seen = 100, errors = 0

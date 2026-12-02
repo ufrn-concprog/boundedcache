@@ -48,7 +48,8 @@ public class StressTestRunner {
             // Error capture queue for exceptions thrown by worker threads
             ConcurrentLinkedQueue<Throwable> errors = new ConcurrentLinkedQueue<>();
 
-            try (ExecutorService pool = Executors.newFixedThreadPool(config.threads())) {
+            ExecutorService pool = Executors.newFixedThreadPool(config.threads());
+            try {
                 for (int t = 0; t < config.threads(); t++) {
                     final int threadId = t;
                     pool.submit(() -> {
@@ -70,7 +71,7 @@ public class StressTestRunner {
                 } catch (BrokenBarrierException e) {
                     errors.add(e);
                 }
-
+            } finally {
                 pool.shutdown();
                 if (!pool.awaitTermination(60, TimeUnit.SECONDS)) {
                     System.err.println("TIMEOUT in run " + run);

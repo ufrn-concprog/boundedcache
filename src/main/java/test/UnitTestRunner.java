@@ -2,6 +2,7 @@ package test;
 
 import cache.Cache;
 import cache.ProblemCache;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -22,8 +23,10 @@ public class UnitTestRunner {
         }
     }
 
-    @Test
-    void evictsWhenFull() {
+    /**
+     * Verifies that eviction logic functions as intended in single-threaded execution.
+     */
+    public void evictsWhenFull() {
         Cache<Integer, Integer> cache = new ProblemCache<>(2);
         cache.put(1, 1);
         cache.put(2, 2);

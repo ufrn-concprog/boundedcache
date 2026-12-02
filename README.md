@@ -40,35 +40,58 @@ The [`FixedCache` class](cache/FixedCache.java) is another implementation of the
 
 ```
 boundedcache/
+├── pom.xml                         # Maven project configuration and dependencies
 ├── doc/                            # JavaDoc documentation generated from source code
 ├── README.md
-├── src/
-│   ├── Main.java                   # Entry point; handles arguments and orchestrates runners
-│   ├── cache/                      # Cache interfaces and implementations
-│   │   ├── Cache.java              # Generic cache interface defining essential operations
-│   │   ├── FixedCache.java         # Synchronized, thread-safe cache implementation
-│   │   └── ProblemCache.java       # Unsynchronized cache demonstrating check-then-act races
-│   └── test/                       # Testing harness and configuration
-│       ├── StressTestConfig.java   # Immutable record for test parameters and defaults
-│       ├── StressTestResult.java   # Record holding aggregated run statistics and details
-│       ├── StressTestRunner.java   # Multi-threaded stress test harness with barrier synchronization
-│       └── UnitTestRunner.java     # Deterministic single-threaded verification
+└── src/
+    ├── main/
+    │   └── java/
+    │       ├── Main.java                   # Entry point; handles CLI arguments and orchestrates runners
+    │       ├── cache/                      # Cache interfaces and implementations
+    │       │   ├── Cache.java              # Generic cache interface defining essential operations
+    │       │   ├── FixedCache.java         # Synchronized, thread-safe cache implementation
+    │       │   └── ProblemCache.java       # Unsynchronized cache demonstrating check-then-act races
+    │       └── test/                       # Testing harness and configuration
+    │           ├── StressTestConfig.java   # Immutable record for test parameters and defaults
+    │           ├── StressTestResult.java   # Record holding aggregated run statistics and details
+    │           ├── StressTestRunner.java   # Multi-threaded stress test harness with barrier synchronization
+    │           └── UnitTestRunner.java     # Deterministic single-threaded verification for CLI
+    └── test/
+        └── java/
+            └── test/
+                └── UnitTestRunnerTest.java # JUnit 5 test suite
 ```
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-- Java Development Kit (JDK) 17 or newer (the code uses a record)
+- Java Development Kit (JDK) 17 or newer
+- Apache Maven 3.8+
 - A terminal or IDE (IntelliJ, Eclipse, VS Code, etc.)
-- [JUnit 6](https://junit.org) (for unit testing)
+
+### Build & Test with Maven
+
+Compile the code and run automated tests:
+
+```bash
+# Run unit tests
+mvn test
+
+# Package executable JAR
+mvn package
+```
 
 ### Running
 
-Run the application using the following syntax:
+Run the application using Maven `exec:java` or directly via the packaged JAR:
 
 ```bash
-java -cp out Main [mode] [threads] [opsPerThread]
+# Using Maven Exec plugin:
+mvn exec:java [-Dexec.args="[mode] [threads] [opsPerThread]"]
+
+# Using the packaged JAR:
+java -jar target/boundedcache-1.0.0-SNAPSHOT.jar [mode] [threads] [opsPerThread]
 ```
 
 #### CLI Arguments:
@@ -85,28 +108,40 @@ java -cp out Main [mode] [threads] [opsPerThread]
 1. Run single-threaded unit verification:
 
 ```bash
-java -cp out Main unit
+mvn exec:java -Dexec.args="unit"
+
+# or via JAR:
+java -jar target/boundedcache-1.0.0-SNAPSHOT.jar unit
 ```
 
 2. Run a stress test on `ProblemCache` with default settings (16 threads, 5,000 operations/thread):
 
 ```bash
-java -cp out Main
+mvn exec:java
 
 # or explicitly:
-java -cp out Main stress
+mvn exec:java -Dexec.args="stress"
+
+# or via JAR:
+java -jar target/boundedcache-1.0.0-SNAPSHOT.jar stress
 ```
 
 3. Run a stress test on `ProblemCache` with custom parameters (2 threads, 150 operations/thread):
 
 ```bash
-java -cp out Main stress 2 150
+mvn exec:java -Dexec.args="stress 2 150"
+
+# or via JAR:
+java -jar target/boundedcache-1.0.0-SNAPSHOT.jar stress 2 150
 ```
 
 4. Run verification on `FixedCache` with 4 threads and 1,000 operations/thread:
 
 ```bash
-java -cp out Main fixed 4 1000
+mvn exec:java -Dexec.args="fixed 4 1000"
+
+# or via JAR:
+java -jar target/boundedcache-1.0.0-SNAPSHOT.jar fixed 4 1000
 ```
 
 ### Output Example

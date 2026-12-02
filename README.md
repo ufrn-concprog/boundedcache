@@ -19,7 +19,7 @@ To facilitate concurrent access across multiple worker threads, the cache implem
 The [`ProblemCache` class](cache/ProblemCache.java) implements the [`Cache` interface](cache/Cache.java) while illustrating the classic *check-then-act* compound action race condition in `ProblemCache`:
 
 1. *Check*: The cache checks whether its current size has reached the maximum capacity (`map.size() >= maxCapacity`).
-2. *Act (Evict & Insert)**: If full, it evicts an existing key (`map.remove(...)`), and then inserts the new key-value pair (`map.put(key, value)`).
+2. *Act (Evict & Insert)*: If full, it evicts an existing key (`map.remove(...)`), and then inserts the new key-value pair (`map.put(key, value)`).
 
 Even though each individual call to `ConcurrentHashMap` is thread-safe, the entire sequence is non-atomic. When multiple threads execute this sequence concurrently:
 

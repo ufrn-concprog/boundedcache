@@ -40,8 +40,8 @@ The [`FixedCache` class](cache/FixedCache.java) is another implementation of the
 
 ```
 boundedcache/
-├── pom.xml                         # Maven project configuration and dependencies
-├── doc/                            # JavaDoc documentation generated from source code
+├── doc/                                  # JavaDoc documentation generated from source code
+├── pom.xml                               # Maven project configuration and dependencies
 ├── README.md
 └── src/
     ├── main/
@@ -59,7 +59,7 @@ boundedcache/
     └── test/
         └── java/
             └── test/
-                └── UnitTestRunnerTest.java # JUnit 5 test suite
+                └── UnitTestRunnerTest.java # JUnit test suite
 ```
 
 ## 🚀 Getting Started
@@ -67,7 +67,7 @@ boundedcache/
 ### Prerequisites
 
 - Java Development Kit (JDK) 17 or newer
-- Apache Maven 3.8+
+- [Apache Maven 3.8+](https://maven.apache.org)
 - A terminal or IDE (IntelliJ, Eclipse, VS Code, etc.)
 
 ### Build & Test with Maven
@@ -89,9 +89,6 @@ Run the application using Maven `exec:java` or directly via the packaged JAR:
 ```bash
 # Using Maven Exec plugin:
 mvn exec:java [-Dexec.args="[mode] [threads] [opsPerThread]"]
-
-# Using the packaged JAR:
-java -jar target/boundedcache-1.0.0-SNAPSHOT.jar [mode] [threads] [opsPerThread]
 ```
 
 #### CLI Arguments:
@@ -109,9 +106,6 @@ java -jar target/boundedcache-1.0.0-SNAPSHOT.jar [mode] [threads] [opsPerThread]
 
 ```bash
 mvn exec:java -Dexec.args="unit"
-
-# or via JAR:
-java -jar target/boundedcache-1.0.0-SNAPSHOT.jar unit
 ```
 
 2. Run a stress test on `ProblemCache` with default settings (16 threads, 5,000 operations/thread):
@@ -121,27 +115,18 @@ mvn exec:java
 
 # or explicitly:
 mvn exec:java -Dexec.args="stress"
-
-# or via JAR:
-java -jar target/boundedcache-1.0.0-SNAPSHOT.jar stress
 ```
 
 3. Run a stress test on `ProblemCache` with custom parameters (2 threads, 150 operations/thread):
 
 ```bash
 mvn exec:java -Dexec.args="stress 2 150"
-
-# or via JAR:
-java -jar target/boundedcache-1.0.0-SNAPSHOT.jar stress 2 150
 ```
 
 4. Run verification on `FixedCache` with 4 threads and 1,000 operations/thread:
 
 ```bash
 mvn exec:java -Dexec.args="fixed 4 1000"
-
-# or via JAR:
-java -jar target/boundedcache-1.0.0-SNAPSHOT.jar fixed 4 1000
 ```
 
 ### Output Example
@@ -149,14 +134,14 @@ java -jar target/boundedcache-1.0.0-SNAPSHOT.jar fixed 4 1000
 1. **Unit test mode (`unit`).** The deterministic test inserts three entries into a cache of capacity 2. It verifies that eviction logic functions as intended when no concurrent interference exists (`size == 2`).
 
 ```plain
-$ java -cp out Main unit
+$ mvn exec:java -Dexec.args="unit"
 unit test size == 2: true
 ```
 
 2. **Stress test mode on `ProblemCache` (`stress`, default configurations).** The cache capacity bound (`100`) may be violated in the runs due to interleaved execution between size checks and evictions:
 
 ```plain
-$ java -cp out Main stress
+$ mvn exec:java -Dexec.args="stress"
 run 1, max seen = 40724, errors = 0
 run 2, max seen = 49914, errors = 0
 run 3, max seen = 44337, errors = 0
@@ -170,7 +155,7 @@ run 20, max seen = 50410, errors = 0
 3. **Fixed cache mode (`fixed 2 150`).** The synchronized implementation guarantees that maximum capacity (`100`) is never exceeded.
 
 ```plain
-$ java -cp out Main fixed 2 150
+$ mvn exec:java -Dexec.args="fixed 2 150"
 run 1, max seen = 100, errors = 0
 run 2, max seen = 100, errors = 0
 run 3, max seen = 100, errors = 0

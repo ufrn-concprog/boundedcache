@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Docs](https://img.shields.io/badge/docs-Javadoc-green)](./doc/index.html)
 
-A pedagogical and practical benchmarking project that demonstrates that conventional testing of concurrent programs is insufficient to prove correctness. In particular, it highlights the differences between unit and stress testing. A functional unit test checks that an operation produces the right result. On the other hand, concurrency correctness requires that the result remain right (or the invariants hold) under every interleaving of overlapping operations.
+A pedagogical, practical benchmarking project that shows conventional testing of concurrent programs is insufficient to prove correctness. In particular, it highlights the differences between unit and stress testing. A functional unit test checks that an operation produces the right result. On the other hand, concurrency correctness requires that the result remain right (or the invariants hold) under every interleaving of overlapping operations.
 
 This project is part of the Concurrent Programming module at the [Federal University of Rio Grande do Norte (UFRN)](https://www.ufrn.br/), Natal, Brazil.
 
